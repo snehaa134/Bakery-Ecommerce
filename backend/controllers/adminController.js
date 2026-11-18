@@ -70,16 +70,16 @@ const verifyOtp = async (req, res) => {
                 message: "admin not found"
             })
         }
-        if (Date.now() > admin.otpExpiresAt) {
-            return res.status(STATUS_CODE.BAD_REQUEST).json({
-                message: "OTP has expired"
-            })
-        }
-
+       
         if (!admin.otp) {
             return res.status(STATUS_CODE.BAD_REQUEST).json({
                 message: "OTP not available"
             });
+        }
+         if (Date.now() > admin.otpExpiresAt) {
+            return res.status(STATUS_CODE.BAD_REQUEST).json({
+                message: "OTP has expired"
+            })
         }
 
 
