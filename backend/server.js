@@ -19,12 +19,21 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-    origin: [
-        process.env.FRONTEND_URL,
-        process.env.FRONTEND_LIVE_URL 
-    ],
+    origin: (origin, callback) => {
+        const allowedOrigins = [
+            process.env.FRONTEND_URL,
+            process.env.FRONTEND_LIVE_URL
+        ];
+
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            console.log("Blocked by CORS:", origin);
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true
-}))
+}));
 
 app.use("/", userRouter);
 app.use("/", authRouter);
